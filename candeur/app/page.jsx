@@ -27,6 +27,7 @@ import FloorPlanCarousel from "@/components/carousel/FloorPlanCarousel";
 import TrustVisualCarousel from "@/components/carousel/TrustVisualCarousel";
 import SiteHeader from "@/components/SiteHeader";
 import { scanPendingWowElements } from "@/lib/wow/scrollAnimations";
+import { submitEnquiryToSheet } from "@/lib/submitEnquiryToSheet";
 import "./page.css";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -463,6 +464,9 @@ function LeadForm({ file = BROCHURE, id = "enquire", onSuccess }) {
   const success = useRef(null);
   const [ready, setReady] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  // Only the header "Download Brochure" button opens the form with BROCHURE_DOWNLOAD.
+  const buttonLabel =
+    file === BROCHURE_DOWNLOAD ? "Download Brochure" : "Get priority launch access";
 
   useEffect(() => setReady(true), []);
   useEffect(() => {
@@ -520,12 +524,22 @@ function LeadForm({ file = BROCHURE, id = "enquire", onSuccess }) {
       return;
     }
 
+    // Also keep a copy in the Google Sheet. Runs in the background so a sheet
+    // failure never blocks or fails the enquiry, which the API already saved.
+    submitEnquiryToSheet({
+      name: name.trim(),
+      phone,
+      email: email.trim(),
+      priceRange,
+      consent,
+    }).catch((sheetError) => console.error("Enquiry sheet error:", sheetError));
+
     // Only execute when Salesforce submission succeeds
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({
       event: "candeur_kukataplly_form_submission",
       form_name: "Get_the_first_look.",
-      button_name: "Get priority launch access",
+      button_name: buttonLabel,
     });
 
     setError("");
@@ -633,7 +647,7 @@ function LeadForm({ file = BROCHURE, id = "enquire", onSuccess }) {
               </p>
             )}
             <button className={`cta submit ${isSubmitting && "disabled-btn" }`} type="submit">
-              Get priority launch access
+              {buttonLabel}
             </button>
           </fieldset>
         </form>
