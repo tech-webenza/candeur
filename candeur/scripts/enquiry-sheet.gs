@@ -12,7 +12,23 @@
 // The URL stays the same.
 
 const SHEET_NAME = "Enquiries";
-const HEADERS = ["Submitted At", "Name", "Mobile", "Email", "Price Range", "Consent"];
+const HEADERS = [
+  "Submitted At",
+  "Name",
+  "Mobile",
+  "Email",
+  "Price Range",
+  "Consent",
+  "UTM Source",
+  "UTM Medium",
+  "UTM Campaign",
+  "UTM Term",
+  "UTM Content",
+  "GCLID",
+];
+
+// Request keys for the UTM / GCLID columns, in the same order as HEADERS.
+const ATTRIBUTION_KEYS = ["utmSource", "utmMedium", "utmCampaign", "utmTerm", "utmContent", "gclid"];
 
 function doPost(e) {
   let data;
@@ -50,6 +66,7 @@ function doPost(e) {
       safe(email),
       safe(priceRange),
       "Yes",
+      ...ATTRIBUTION_KEYS.map((key) => safe(text(data[key], 255))),
     ]);
     return respond(true, "Saved.");
   } catch (error) {
@@ -68,6 +85,9 @@ function getSheet() {
     sheet.appendRow(HEADERS);
     sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight("bold");
     sheet.setFrozenRows(1);
+  } else if (sheet.getRange(1, HEADERS.length).getValue() !== HEADERS[HEADERS.length - 1]) {
+    // Existing sheet from before the UTM columns: add the new headers to row 1.
+    sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight("bold");
   }
   return sheet;
 }

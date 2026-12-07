@@ -170,10 +170,10 @@ export async function POST(request) {
       Email: text(body.email, 80),
       BudgetRange: text(body.priceRange),
 
-      // Existing campaign details
-      campaign: "Summer Campaign",
-      medium: "cpc",
-      term: "",
+      // Campaign details come from UTM; empty when the URL has none
+      campaign: attribution.utmCampaign,
+      medium: attribution.utmMedium,
+      term: attribution.utmTerm,
 
       subSource: "Google_Search",
       source: "Google",

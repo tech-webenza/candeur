@@ -28,6 +28,7 @@ import TrustVisualCarousel from "@/components/carousel/TrustVisualCarousel";
 import SiteHeader from "@/components/SiteHeader";
 import { scanPendingWowElements } from "@/lib/wow/scrollAnimations";
 import { submitEnquiryToSheet } from "@/lib/submitEnquiryToSheet";
+import { getAttribution } from "@/lib/utm";
 import "./page.css";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -468,7 +469,9 @@ function LeadForm({ file = BROCHURE, id = "enquire", onSuccess }) {
   const buttonLabel =
     file === BROCHURE_DOWNLOAD ? "Download Brochure" : "Get priority launch access";
 
-  useEffect(() => setReady(true), []);
+  useEffect(() => {
+    setReady(true);
+  }, []);
   useEffect(() => {
     if (submitted) success.current?.focus();
   }, [submitted]);
@@ -512,6 +515,7 @@ function LeadForm({ file = BROCHURE, id = "enquire", onSuccess }) {
         phone,
         priceRange,
         email,
+        ...getAttribution(),
       }),
     });
 
@@ -532,6 +536,7 @@ function LeadForm({ file = BROCHURE, id = "enquire", onSuccess }) {
       email: email.trim(),
       priceRange,
       consent,
+      ...getAttribution(),
     }).catch((sheetError) => console.error("Enquiry sheet error:", sheetError));
 
     // Only execute when Salesforce submission succeeds
