@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { X } from "@phosphor-icons/react";
+import { Phone, X } from "@phosphor-icons/react";
 
 const MENU_LINKS = [
   { label: "Amenities", href: "#amenities" },
@@ -62,9 +62,16 @@ export default function SiteHeader({ onBrochureClick, onDownloadBrochureClick })
                 <img src="/images/logo.png" alt="Candeur" width={175} height={44} />
               </a>
             </div>
-            <a className="site-header__brochure cta" href="#" onClick={downloadBrochure} aria-haspopup="dialog">
-              Download Brochure
-            </a>
+            <div className="site-header__actions">
+             <a className="site-header__brochure cta" href="#" onClick={downloadBrochure} aria-haspopup="dialog">
+                Download Brochure
+              </a>
+              <a className="site-header__phone" href="tel:+917207293535" aria-label="Call +91 7207293535">
+                <Phone size="1.3em" weight="regular" aria-hidden="true" />
+                <span>+91 7207293535</span>
+              </a>
+             
+            </div>
           </div>
         </div>
       </header>

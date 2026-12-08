@@ -1171,7 +1171,11 @@ export default function Home() {
                       <span>forest-themed central garden</span>
                     </div>
                   </div>
-                  <p className="hero-rera">TG RERA REGISTRATION NO: P02200011363</p>
+                  <p className="hero-rera">
+                    TG RERA No Phase 1: P02200011362
+                    <br />
+                    TG RERA No Phase 2: P02200011363
+                  </p>
                 </div>
                 {/* <div className="desktop-view nature-story hero-intro">
                   <Leaf size={32} weight="thin" />

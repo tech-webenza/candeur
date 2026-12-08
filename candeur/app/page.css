@@ -318,12 +318,41 @@ body.site-menu-open {
   height: auto;
 }
 
+.site-header__actions {
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+  gap: 12px;
+}
+
+.site-header__phone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7em;
+  padding: 0.6em 1.2em;
+  border: 1px solid rgba(244, 243, 235, 0.35);
+  border-radius: 4px;
+  background: var(--red);
+  color: #fff;
+  font-size: 1.3vw;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.site-header__phone:hover {
+  background: rgba(148, 63, 48, 0.65);
+}
+
 .site-header__brochure {
   flex-shrink: 0;
   min-height: auto;
   /* width: 262px; */
   /* max-width: 42vw; */
-  padding: 1.5%;
+  padding: 1.4vw;
   font-weight: 400;
   border-radius: 0;
   text-transform: none;
@@ -2010,11 +2039,30 @@ div#enquire-modal {
     padding: 15px 10px;
   }
 
+  /* logo, phone, menu button */
   .site-header__start {
-    gap: 20px;
-    width: 100%;
-    flex-direction: row-reverse;
-    justify-content: space-between;
+    display: contents;
+  }
+
+  .site-header__logo {
+    order: 1;
+    margin-right: auto;
+    min-width: 0;
+  }
+
+  .site-header__actions {
+    order: 2;
+    margin-left: 12px;
+  }
+
+  .site-header__menu-btn {
+    order: 3;
+    margin-left: 8px;
+  }
+
+  .site-header__phone {
+    min-height: 40px;
+    font-size: 14px;
   }
 
   a.site-header__brochure.cta {
@@ -2603,6 +2651,16 @@ div#enquire-modal {
 }
 
 @media (max-width: 479px) {
+  .site-header__phone {
+    width: 40px;
+    padding: 0;
+    font-size: 16px;
+  }
+
+  .site-header__phone span {
+    display: none;
+  }
+
   .site-header__brochure {
     min-height: auto !important;
     padding: 10px 12px;
