@@ -28,7 +28,7 @@ import TrustVisualCarousel from "@/components/carousel/TrustVisualCarousel";
 import SiteHeader from "@/components/SiteHeader";
 import { scanPendingWowElements } from "@/lib/wow/scrollAnimations";
 import { submitEnquiryToSheet } from "@/lib/submitEnquiryToSheet";
-import { getAttribution } from "@/lib/utm";
+import { getAttribution, getPageUrl } from "@/lib/utm";
 import "./page.css";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -537,6 +537,7 @@ function LeadForm({ file = BROCHURE, id = "enquire", onSuccess }) {
       priceRange,
       consent,
       ...getAttribution(),
+      pageUrl: getPageUrl(), // sheet only, not sent to Salesforce
     }).catch((sheetError) => console.error("Enquiry sheet error:", sheetError));
 
     // Only execute when Salesforce submission succeeds

@@ -25,6 +25,7 @@ const HEADERS = [
   "UTM Term",
   "UTM Content",
   "GCLID",
+  "Page URL",
 ];
 
 // Request keys for the UTM / GCLID columns, in the same order as HEADERS.
@@ -67,6 +68,7 @@ function doPost(e) {
       safe(priceRange),
       "Yes",
       ...ATTRIBUTION_KEYS.map((key) => safe(text(data[key], 255))),
+      safe(cleanPageUrl(data.pageUrl)),
     ]);
     return respond(true, "Saved.");
   } catch (error) {
@@ -90,6 +92,26 @@ function getSheet() {
     sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight("bold");
   }
   return sheet;
+}
+
+// The page the form was submitted from (full URL incl. utm_* / gclid). Anything that is
+// not a public http(s) URL, such as localhost, is stored as an empty cell.
+function cleanPageUrl(value) {
+  const url = text(value, 2000);
+  const match = url.match(/^https?:\/\/([^\/?#:]+)/i);
+  if (!match) return "";
+  const host = match[1].toLowerCase();
+  if (
+    host === "localhost" ||
+    host === "127.0.0.1" ||
+    host === "0.0.0.0" ||
+    host.endsWith(".localhost") ||
+    host.endsWith(".local") ||
+    /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host)
+  ) {
+    return "";
+  }
+  return url;
 }
 
 function text(value, maxLength) {
