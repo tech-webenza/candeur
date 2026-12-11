@@ -35,6 +35,13 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
         <link rel="preload" as="image" href="/images/hero/candeur-arbora-hero.webp" />
+        {/* Kenyt AI Assistant chatbot */}
+        <script
+          defer
+          src="https://india.kenyt.ai/botapp/ChatbotUI/dist/js/bot-loader.js"
+          type="text/javascript"
+          data-bot="112762594"
+        />
       </head>
       <body className="site-body">
          {/* Google Tag Manager (noscript) */}
