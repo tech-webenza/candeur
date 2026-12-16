@@ -177,7 +177,7 @@ export async function POST(request) {
 
       subSource: "Google_Search",
       source: "Google",
-      project: "Novo Gardenia",
+      project: "Candeur Arbora",
       channel: "Webenza",
       firstEnquirySource: "Google",
 
